@@ -78,8 +78,12 @@ class LevelLoader {
         // returns the pre-allocated instances one after another
         final instance = await sourceAsset.createInstance();
 
-        // position first, then add, so it never shows up at the origin
-        final matrix = v64.Matrix4.identity()..setTranslation(position);
+        // position first, then add, so it never shows up at the origin tile
+        final matrix = v64.Matrix4.compose(
+          position,
+          v64.Quaternion.identity(),
+          v64.Vector3.all(1), //add scale from map properties if necessary later
+        );
         await instance.setTransform(matrix);
         await viewer.addToScene(instance);
         print('tile spawn at ${position.x} ${position.y} ${position.z} ');

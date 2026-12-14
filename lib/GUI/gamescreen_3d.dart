@@ -138,7 +138,7 @@ class _GameScreen3dState extends ConsumerState<GameScreen3d>
     super.dispose();
   }
 
-  //handled Lifecyclemanagement z.B. wenn Spiel im Background
+  //handled Lifecyclemanagement z.B. wenn Spiel im Background, setRendering-calls removed because of problems with buffer flush
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (_thermionViewer == null) return;
@@ -152,12 +152,10 @@ class _GameScreen3dState extends ConsumerState<GameScreen3d>
       if (_flameGameInstance.isAttached) {
         _flameGameInstance.pauseEngine();
       }
-      _thermionViewer!.setRendering(false);
     } else if (state == AppLifecycleState.resumed) {
       print("Resume game, Flame- and Thermion-Engine...");
       if (_flameGameInstance.isAttached && _thermionViewer != null) {
         _flameGameInstance.resumeEngine();
-        _thermionViewer!.setRendering(true);
       }
     }
   }

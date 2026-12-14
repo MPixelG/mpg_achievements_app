@@ -52,7 +52,7 @@ dependencies:
   archive: ^4.0.7
   audioplayers: ^6.8.1
 
-  thermion_flutter: ^0.7.0
+  thermion_flutter: ^0.8.0
     #if develop is needed again
     #git:
      # url: https://github.com/nmfisher/thermion.git
@@ -61,7 +61,7 @@ dependencies:
   flutter_joystick: ^0.2.2
 
 
-  thermion_dart: ^0.7.0
+  thermion_dart: ^0.8.0
     #if develop is needed again
     #git:
     # url: https://github.com/nmfisher/thermion.git
@@ -145,8 +145,9 @@ flutter:
     - assets/images/Main Characters/Mage_Aseprite/Mage-Sheet.png
     - assets/images/Main Characters/Mage_Aseprite/Mage-Sheet_depth.png
     - assets/test_batch.json
-    - assets/3D/
+    - assets/3D/tiles/tile_cube_MPG_front_säulengang.glb
     - assets/3D/cube.glb
+    - assets/3D/
     - assets/music/
     - assets/3D/prototyping_assets/Pieces/
     - assets/3D/prototyping_assets/Pieces/shrub.glb
