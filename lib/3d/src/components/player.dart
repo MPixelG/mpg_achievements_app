@@ -10,6 +10,7 @@ import 'package:mpg_achievements_app/core/controllers/character_controller.dart'
 import 'package:mpg_achievements_app/core/controllers/control_action_bundle.dart';
 import 'package:mpg_achievements_app/core/controllers/keyboard_character_controller.dart';
 import 'package:mpg_achievements_app/core/physics/hitbox3d/collision_callbacks3D.dart';
+import 'package:mpg_achievements_app/core/physics/physicsbody.dart';
 import 'package:mpg_achievements_app/isometric/src/core/math/iso_anchor.dart';
 import 'package:mpg_achievements_app/util/utils.dart';
 import 'package:vector_math/vector_math_64.dart';
@@ -19,7 +20,7 @@ enum _AnimState { idle, walking, turnLeft, turnRight }
 
 
 
-class Player extends AnimatedGameCharacter<PlayerData> with KeyboardHandler, CollisionCallbacks3D {
+class Player extends AnimatedGameCharacter<PlayerData> with KeyboardHandler, CollisionCallbacks3D, Physicsbody {
   late KeyboardCharacterController<Player> controller;
   final Vector3 moveInput = Vector3.zero();
 
@@ -67,6 +68,7 @@ class Player extends AnimatedGameCharacter<PlayerData> with KeyboardHandler, Col
 
 
     applyCameraRelativeMovement(dt);
+    updatePhysics(dt);
     //updateDirection();
 
 
@@ -133,27 +135,27 @@ class Player extends AnimatedGameCharacter<PlayerData> with KeyboardHandler, Col
         ControlAction(
           "moveForward",
           key: LogicalKeyboardKey.keyW,
-          run: (p) => p.moveInput.z += 1,
+          run: (p) => p.moveInput.z += 0.5,
         ),
         ControlAction(
           "moveBackward",
           key: LogicalKeyboardKey.keyS,
-          run: (p) => p.moveInput.z -= 1,
+          run: (p) => p.moveInput.z -= 0.5,
         ),
         ControlAction(
           "moveLeft",
           key: LogicalKeyboardKey.keyA,
-          run: (p) => p.moveInput.x += 1,
+          run: (p) => p.moveInput.x += 0.5,
         ),
         ControlAction(
           "moveRight",
           key: LogicalKeyboardKey.keyD,
-          run: (p) => p.moveInput.x -= 1,
+          run: (p) => p.moveInput.x -= 0.5,
         ),
         ControlAction(
           "jump",
           key: LogicalKeyboardKey.space,
-          run: (p) => p.velocity.y = 1,
+          run: (p) => p.velocity.y = 0.5,
         ),
       });
 
@@ -163,9 +165,7 @@ class Player extends AnimatedGameCharacter<PlayerData> with KeyboardHandler, Col
     super.onCollisionStart(intersectionPoints, other);
 
     print("BONK! Player hit: ${other.runtimeType}");
-
-    // Simple test: Stop movement on impact
-    // velocity.setZero();
+    velocity.setZero();
   }
 
   static const double cameraMoveSpeed = 0.03;
