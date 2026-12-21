@@ -20,7 +20,7 @@ class EntityFactory {
     final builder = _builders[type];
 
     if (builder == null) {
-      print("Type unknown");
+      print("Type unknown: '$type' (object '$name')");
       return null;
     }
 

@@ -18,7 +18,7 @@ class CollisionBlock3D extends PositionComponent3d
   CollisionBlock3D({
     super.position,
     required super.size,
-    super.anchor = Anchor3D.bottomCenter,
+    super.anchor = Anchor3D.center, // the tile models are centered on their origin, so the block has to be too
   }) : hitbox = RectangleHitbox3D(size: size);
 
 

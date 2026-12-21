@@ -56,13 +56,13 @@ class Player extends AnimatedGameCharacter<PlayerData> with KeyboardHandler, Col
         newRotZ: rotationZ);
 
     //no playAnimatoin calls in tickMethod
-    if (abs(moveInput.z) > 0.1) {
+    if (abs(moveInput.z) > 0.05) {
       _setAnimationState(_AnimState.walking);
-    } else if (moveInput.x > 0.1) {
+    } else if (moveInput.x > 0.05) {
       _setAnimationState(_AnimState.turnLeft);
-    } else if (moveInput.x < -0.1) {
+    } else if (moveInput.x < -0.05) {
       _setAnimationState(_AnimState.turnRight);}
-    else if (moveInput.y > 0.1 && movementSpeed > 0.5){
+    else if (moveInput.y > 0.05 && movementSpeed > 0.5){
         _setAnimationState(_AnimState.jump);
     } else {
       _setAnimationState(_AnimState.idle);
@@ -160,7 +160,8 @@ class Player extends AnimatedGameCharacter<PlayerData> with KeyboardHandler, Col
         ControlAction(
           "jump",
           key: LogicalKeyboardKey.space,
-          run: (p) => p.velocity.y = 0.5,
+          // only jump from the ground, otherwise holding space would make the player fly
+          run: (p) {if (p.isCollidingGround) p.velocity.y = 0.5;},
         ),
       });
 

@@ -129,7 +129,7 @@ class TiledLevel {
 
               if (gid != 0) {
                 //Combine Chunk Offset + local Position
-                tileInstances.add(TileInstance(
+                tileInstances.add(TileInstance.fromRawGid(
                     chunkX + localCol,
                     chunkY + localRow,
                     gid));
@@ -217,7 +217,8 @@ class TiledLevel {
           properties: properties,
         ));
       }
-      objectLayers.add(LevelObjectLayer(name: layerName, objects: objects));
+      final floor = int.tryParse(_parseProperties(group)['floor'] ?? '') ?? 0;
+      objectLayers.add(LevelObjectLayer(name: layerName, objects: objects, floor: floor));
     }
 
     return TiledLevel(

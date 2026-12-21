@@ -149,6 +149,7 @@ mixin ShapeHitbox3D on ShapeComponent3D implements Hitbox3D<ShapeHitbox3D> {
     for (var t in _transformAncestors) {
       t.removeListener(_transformListener);
     }
+    _transformAncestors.clear(); // forget the old parents in case the hitbox is added again
     _collisionDetection?.remove(this);
     super.onRemove();
   }
@@ -202,7 +203,9 @@ mixin ShapeHitbox3D on ShapeComponent3D implements Hitbox3D<ShapeHitbox3D> {
   void fillParent();
 
 
+  // calculates the box that is used for all collisions, it never rotates
   Aabb3 _recalculateAabb() {
+    // half of the size in every direction, epsilon is a tiny extra against rounding errors
     _halfExtents.setValues(
       scaledSize.x / 2 + _extentEpsilon,
       scaledSize.y / 2 + _extentEpsilon,
@@ -210,14 +213,15 @@ mixin ShapeHitbox3D on ShapeComponent3D implements Hitbox3D<ShapeHitbox3D> {
     );
 
     final Vector3 hitboxMin = absolutePosition;
-    final Vector3 hitboxCenter = hitboxMin + Vector3(
+    final Vector3 hitboxCenter = absoluteCenter + Vector3(
       scaledSize.x / 2,
       scaledSize.y / 2,
       scaledSize.z / 2,
     );
 
-    _validAabb = true;
-    _aabb.setCenterAndHalfExtents(hitboxCenter, _halfExtents);
+    _validAabb = true; // reuse this box until something moves
+    // the center is correct for every anchor and also when the parent turns
+    _aabb.setCenterAndHalfExtents(absoluteCenter, _halfExtents);
 
 
     return _aabb;

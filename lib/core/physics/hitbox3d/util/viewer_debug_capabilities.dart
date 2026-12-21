@@ -116,8 +116,6 @@ mixin ThermionDebugVisual on PositionComponent3d {
       worldMatrix.multiply(transformMatrix);
     } else {
       worldMatrix.setFrom(transformMatrix);
-      // Offset down by half the height to correct for bottomCenter anchor
-      worldMatrix.translateByDouble(0.0, -size.y / 2, 0.0, 1.0);
     }
 
     // static objects (e.g. tiles) don't move, so only send changed transforms
