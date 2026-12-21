@@ -4,7 +4,7 @@ import 'package:mpg_achievements_app/3d/src/components/thermion_transform.dart';
 
 //global switch for all debug frames
 
-bool showDebugVisuals = false;
+bool showDebugVisuals = true;
 
 mixin ThermionDebugVisual on PositionComponent3d {
   ThermionAsset? _debugAsset;

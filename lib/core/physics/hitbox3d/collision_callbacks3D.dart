@@ -90,6 +90,7 @@ implements GenericCollisionCallbacks3D<PositionComponent3d> {
       ) {
     activeCollisions.add(other);
     onCollisionStartCallback?.call(intersectionPoints, other);
+    print(other.runtimeType);
   }
 
   @override
