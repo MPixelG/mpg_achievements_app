@@ -1,0 +1,527 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="30" height="30" tilewidth="128" tileheight="128" infinite="1" backgroundcolor="#a8b2bd" nextlayerid="13" nextobjectid="60">
+ <tileset firstgid="1" source="3D_prototype.tsx"/>
+ <tileset firstgid="2" name="bee" tilewidth="128" tileheight="128" tilecount="1" columns="1">
+  <image source="../3D/prototyping_assets/Pieces/Bee_proxy.png" trans="ff00ff" width="128" height="128"/>
+ </tileset>
+ <tileset firstgid="3" source="ground_tile.tsx"/>
+ <tileset firstgid="4" source="shrub.tsx"/>
+ <tileset firstgid="5" source="MPG_Front_Säulengang.tsx"/>
+ <group id="1" name="Guide zones (ignored by the game)">
+  <objectgroup id="2" name="Zones" color="#0077b6">
+   <object id="1" name="1  Walls and corners" type="TestZone" x="-1024" y="0" width="1024" height="896">
+    <properties>
+     <property name="test" value="Inner corner, two blocks touching at a corner, 1 tile corridor."/>
+     <property name="today" value="You walk through every wall: nothing calls applyWallCollisions()."/>
+    </properties>
+   </object>
+   <object id="2" name="2  Height tower" type="TestZone" x="256" y="0" width="1024" height="512">
+    <properties>
+     <property name="test" value="Jump on 1, 2 and 3 floors. The result must not depend on the frame rate."/>
+     <property name="today" value="You climb all from the inside. With walls: 1 floor at 60 fps, 3 at 144."/>
+    </properties>
+   </object>
+   <object id="3" name="3  Stairs and low ceiling" type="TestZone" x="-1024" y="1024" width="1024" height="640">
+    <properties>
+     <property name="test" value="Climb 3 floors, drop 6 units on the left. Jump below the ceiling."/>
+     <property name="today" value="Stairs work. You jump through the ceiling instead of hitting it."/>
+    </properties>
+   </object>
+   <object id="4" name="4  Gaps" type="TestZone" x="256" y="640" width="1024" height="640">
+    <properties>
+     <property name="test" value="Jump across 1, 2 and 3 tiles. Floor 0 catches you."/>
+     <property name="today" value="No gap at 60 fps. Gap 1 needs movementSpeed 0.005, gap 2 needs 0.01."/>
+    </properties>
+   </object>
+   <object id="5" name="5  Rotations and models" type="TestZone" x="-1024" y="1792" width="1024" height="640">
+    <properties>
+     <property name="test" value="Top row: 0, 90, 180, 270 degrees. Below: flips H, V, D, HVD."/>
+     <property name="today" value="Bottom row: models are smaller than their 2x2x2 hitbox (press P)."/>
+    </properties>
+   </object>
+   <object id="6" name="6  NPCs and dialogue" type="TestZone" x="256" y="1408" width="896" height="512">
+    <properties>
+     <property name="test" value="Walk into the purple area to talk. Support stands on floor 1."/>
+     <property name="today" value="B starts the dialogue from anywhere, DialogueTrigger is unknown."/>
+    </properties>
+   </object>
+   <object id="7" name="7  Void, kill zone, moving platform" type="TestZone" x="-1024" y="2560" width="1024" height="512">
+    <properties>
+     <property name="test" value="Fall, respawn at a checkpoint, ride a platform to the island."/>
+     <property name="today" value="You fall forever, there is no respawn yet."/>
+    </properties>
+   </object>
+   <object id="8" name="8  Entities" type="TestZone" x="256" y="2048" width="1024" height="384">
+    <properties>
+     <property name="test" value="Checkpoint, collectables on 2 floors, saw, enemy."/>
+     <property name="today" value="All skipped until you register them in game.dart."/>
+    </properties>
+   </object>
+   <object id="9" name="9  TODO(human): your parkour" type="TestZone" x="256" y="2560" width="1024" height="512">
+    <properties>
+     <property name="test" value="Connect the start (floor 1) with the goal (floor 2)."/>
+     <property name="today" value="Empty on purpose, the space in between is yours."/>
+    </properties>
+   </object>
+  </objectgroup>
+ </group>
+ <layer id="3" name="floor 0" width="30" height="30">
+  <data encoding="csv">
+   <chunk x="-16" y="0" width="16" height="16">
+0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,
+0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,
+0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,
+0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,
+0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,
+0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,
+0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,
+0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,
+0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,
+0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,
+0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,
+0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1
+</chunk>
+   <chunk x="0" y="0" width="16" height="16">
+1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,
+1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,
+1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,
+1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,
+1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,
+1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,
+1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,
+1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,
+1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,
+1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,
+1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,
+1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,
+1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,
+1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+</chunk>
+   <chunk x="-16" y="16" width="16" height="16">
+0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,
+0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,
+0,0,0,0,0,0,0,0,1,1,3,3,4,4,5,5,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+</chunk>
+   <chunk x="0" y="16" width="16" height="16">
+1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,
+1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,
+1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,
+1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,
+1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,
+1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,
+1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+</chunk>
+  </data>
+ </layer>
+ <layer id="4" name="floor 1" width="30" height="30" tintcolor="#ffd166">
+  <data encoding="csv">
+   <chunk x="-16" y="0" width="16" height="16">
+0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,
+0,0,0,0,0,0,0,0,1,0,0,0,0,1,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,1,1,1,1,1,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,1,1,1,1,1,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,1,1,1,1,0,0,
+0,0,0,0,0,0,0,0,0,0,1,1,1,1,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,1,1,1,1,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,5,0,2684354565,0,3221225477,0,1610612741,0
+</chunk>
+   <chunk x="0" y="0" width="16" height="16">
+0,0,0,1,0,1,0,1,0,0,0,0,0,0,0,0,
+0,0,0,1,0,1,0,1,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,1,0,1,1,0,0,0,0,0,0,0,0,0,
+0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,1,0,0,1,1,0,0,0,0,0,0,0,0,
+0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,1,0,0,0,1,1,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+</chunk>
+   <chunk x="-16" y="16" width="16" height="16">
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,2147483653,0,1073741829,0,536870917,0,3758096389,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+</chunk>
+   <chunk x="0" y="16" width="16" height="16">
+0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+</chunk>
+  </data>
+ </layer>
+ <layer id="5" name="floor 2" width="30" height="30" tintcolor="#f78c4b">
+  <data encoding="csv">
+   <chunk x="-16" y="0" width="16" height="16">
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,
+0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,1,1,1,1,0,0,
+0,0,0,0,0,0,0,0,0,0,1,1,1,1,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+</chunk>
+   <chunk x="0" y="0" width="16" height="16">
+0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,
+0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+</chunk>
+   <chunk x="0" y="16" width="16" height="16">
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+</chunk>
+  </data>
+ </layer>
+ <layer id="6" name="floor 3" width="30" height="30" tintcolor="#e0527a">
+  <data encoding="csv">
+   <chunk x="-16" y="0" width="16" height="16">
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+</chunk>
+   <chunk x="0" y="0" width="16" height="16">
+0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+</chunk>
+  </data>
+ </layer>
+ <objectgroup id="7" name="Spawnpoints floor 0" color="#2a9d8f">
+  <properties>
+   <property name="floor" type="int" value="0"/>
+  </properties>
+  <object id="10" name="Player" type="Player" x="56" y="184" width="16" height="16">
+   <properties>
+    <property name="model_path" value="assets/3D/character/character_animated_v1.glb"/>
+    <property name="y_offset" type="float" value="1"/>
+   </properties>
+  </object>
+  <object id="11" name="Npc" type="Npc" x="568" y="1720" width="16" height="16">
+   <properties>
+    <property name="model_path" value="assets/3D/prototyping_assets/Pieces/bee_small.glb"/>
+    <property name="y_offset" type="float" value="1"/>
+   </properties>
+  </object>
+ </objectgroup>
+ <objectgroup id="8" name="Spawnpoints floor 1" color="#2a9d8f">
+  <properties>
+   <property name="floor" type="int" value="1"/>
+  </properties>
+  <object id="12" name="Support" type="Npc" x="1080" y="1464" width="16" height="16">
+   <properties>
+    <property name="model_path" value="assets/3D/prototyping_assets/Pieces/bee_small.glb"/>
+    <property name="y_offset" type="float" value="1"/>
+   </properties>
+  </object>
+ </objectgroup>
+ <objectgroup id="9" name="Future objects floor 0" color="#8338ec">
+  <properties>
+   <property name="floor" type="int" value="0"/>
+  </properties>
+  <object id="13" name="dialogue_npc" type="DialogueTrigger" x="384" y="1536" width="384" height="256">
+   <properties>
+    <property name="y_offset" type="float" value="1"/>
+   </properties>
+  </object>
+  <object id="14" name="checkpoint_entities" type="Checkpoint" x="416" y="2208" width="64" height="64">
+   <properties>
+    <property name="y_offset" type="float" value="1"/>
+   </properties>
+  </object>
+  <object id="15" name="collectable_ground" type="Collectable" x="684" y="2220" width="40" height="40">
+   <properties>
+    <property name="y_offset" type="float" value="1"/>
+   </properties>
+  </object>
+  <object id="16" name="saw" type="Saw" x="928" y="2208" width="64" height="64">
+   <properties>
+    <property name="y_offset" type="float" value="1"/>
+   </properties>
+  </object>
+  <object id="17" name="enemy" type="Enemy" x="1184" y="2208" width="64" height="64">
+   <properties>
+    <property name="y_offset" type="float" value="1"/>
+   </properties>
+  </object>
+  <object id="18" name="platform_to_island" type="MovingPlatform" x="-128" y="2688" width="128" height="256">
+  </object>
+  <object id="19" name="checkpoint_island" type="Checkpoint" x="-864" y="2720" width="64" height="64">
+   <properties>
+    <property name="y_offset" type="float" value="1"/>
+   </properties>
+  </object>
+  <object id="20" name="kill_zone" type="KillZone" x="-1024" y="2560" width="1024" height="512">
+   <properties>
+    <property name="y_offset" type="float" value="-10"/>
+   </properties>
+  </object>
+ </objectgroup>
+ <objectgroup id="10" name="Future objects floor 1" color="#8338ec">
+  <properties>
+   <property name="floor" type="int" value="1"/>
+  </properties>
+  <object id="21" name="collectable_block" type="Collectable" x="812" y="2092" width="40" height="40">
+   <properties>
+    <property name="y_offset" type="float" value="1"/>
+   </properties>
+  </object>
+ </objectgroup>
+ <group id="11" name="Guide labels (ignored by the game)">
+  <objectgroup id="12" name="Labels">
+   <object id="22" x="-1016" y="-122" width="1008" height="46">
+    <text pixelsize="38" wrap="1" color="#003049" bold="1">1  Walls and corners</text>
+   </object>
+   <object id="23" x="-1016" y="-74" width="1008" height="70">
+    <text pixelsize="24" wrap="1" color="#003049">Test: Inner corner, two blocks touching at a corner, 1 tile corridor.
+Now: You walk through every wall: nothing calls applyWallCollisions().</text>
+   </object>
+   <object id="24" x="264" y="-122" width="1008" height="46">
+    <text pixelsize="38" wrap="1" color="#003049" bold="1">2  Height tower</text>
+   </object>
+   <object id="25" x="264" y="-74" width="1008" height="70">
+    <text pixelsize="24" wrap="1" color="#003049">Test: Jump on 1, 2 and 3 floors. The result must not depend on the frame rate.
+Now: You climb all from the inside. With walls: 1 floor at 60 fps, 3 at 144.</text>
+   </object>
+   <object id="26" x="-1016" y="902" width="1008" height="46">
+    <text pixelsize="38" wrap="1" color="#003049" bold="1">3  Stairs and low ceiling</text>
+   </object>
+   <object id="27" x="-1016" y="950" width="1008" height="70">
+    <text pixelsize="24" wrap="1" color="#003049">Test: Climb 3 floors, drop 6 units on the left. Jump below the ceiling.
+Now: Stairs work. You jump through the ceiling instead of hitting it.</text>
+   </object>
+   <object id="28" x="264" y="518" width="1008" height="46">
+    <text pixelsize="38" wrap="1" color="#003049" bold="1">4  Gaps</text>
+   </object>
+   <object id="29" x="264" y="566" width="1008" height="70">
+    <text pixelsize="24" wrap="1" color="#003049">Test: Jump across 1, 2 and 3 tiles. Floor 0 catches you.
+Now: No gap at 60 fps. Gap 1 needs movementSpeed 0.005, gap 2 needs 0.01.</text>
+   </object>
+   <object id="30" x="-1016" y="1670" width="1008" height="46">
+    <text pixelsize="38" wrap="1" color="#003049" bold="1">5  Rotations and models</text>
+   </object>
+   <object id="31" x="-1016" y="1718" width="1008" height="70">
+    <text pixelsize="24" wrap="1" color="#003049">Test: Top row: 0, 90, 180, 270 degrees. Below: flips H, V, D, HVD.
+Now: Bottom row: models are smaller than their 2x2x2 hitbox (press P).</text>
+   </object>
+   <object id="32" x="264" y="1286" width="880" height="46">
+    <text pixelsize="38" wrap="1" color="#003049" bold="1">6  NPCs and dialogue</text>
+   </object>
+   <object id="33" x="264" y="1334" width="880" height="70">
+    <text pixelsize="24" wrap="1" color="#003049">Test: Walk into the purple area to talk. Support stands on floor 1.
+Now: B starts the dialogue from anywhere, DialogueTrigger is unknown.</text>
+   </object>
+   <object id="34" x="-1016" y="2438" width="1008" height="46">
+    <text pixelsize="38" wrap="1" color="#003049" bold="1">7  Void, kill zone, moving platform</text>
+   </object>
+   <object id="35" x="-1016" y="2486" width="1008" height="70">
+    <text pixelsize="24" wrap="1" color="#003049">Test: Fall, respawn at a checkpoint, ride a platform to the island.
+Now: You fall forever, there is no respawn yet.</text>
+   </object>
+   <object id="36" x="264" y="1926" width="1008" height="46">
+    <text pixelsize="38" wrap="1" color="#003049" bold="1">8  Entities</text>
+   </object>
+   <object id="37" x="264" y="1974" width="1008" height="70">
+    <text pixelsize="24" wrap="1" color="#003049">Test: Checkpoint, collectables on 2 floors, saw, enemy.
+Now: All skipped until you register them in game.dart.</text>
+   </object>
+   <object id="38" x="264" y="2438" width="1008" height="46">
+    <text pixelsize="38" wrap="1" color="#c1121f" bold="1">9  TODO(human): your parkour</text>
+   </object>
+   <object id="39" x="264" y="2486" width="1008" height="70">
+    <text pixelsize="24" wrap="1" color="#c1121f">Test: Connect the start (floor 1) with the goal (floor 2).
+Now: Empty on purpose, the space in between is yours.</text>
+   </object>
+   <object id="40" x="-1016" y="-435.2" width="2176" height="60">
+    <text pixelsize="54" wrap="1" color="#003049" bold="1">3D prototype test level</text>
+   </object>
+   <object id="41" x="-1016" y="-364.8" width="2176" height="150">
+    <text pixelsize="28" wrap="1" color="#003049">Height = order of the tile layers: every layer is 2 units above the one below. White = floor 0, yellow = 1, orange = 2, pink = 3.
+Drag the Player object into a zone to start there, on the floor of its layer. It looks down on the map at the start.
+Purple objects are future types: the game skips them until EntityFactory.register() knows them.</text>
+   </object>
+   <object id="42" x="384" y="0" width="128" height="128">
+    <text pixelsize="34" wrap="1" color="#c1121f" bold="1" halign="center" valign="center">1</text>
+   </object>
+   <object id="43" x="640" y="0" width="128" height="128">
+    <text pixelsize="34" wrap="1" color="#c1121f" bold="1" halign="center" valign="center">2</text>
+   </object>
+   <object id="44" x="896" y="0" width="128" height="128">
+    <text pixelsize="34" wrap="1" color="#c1121f" bold="1" halign="center" valign="center">3</text>
+   </object>
+   <object id="45" x="512" y="640" width="128" height="128">
+    <text pixelsize="34" wrap="1" color="#c1121f" bold="1" halign="center" valign="center">gap 1</text>
+   </object>
+   <object id="46" x="576" y="896" width="128" height="128">
+    <text pixelsize="34" wrap="1" color="#c1121f" bold="1" halign="center" valign="center">gap 2</text>
+   </object>
+   <object id="47" x="640" y="1152" width="128" height="128">
+    <text pixelsize="34" wrap="1" color="#c1121f" bold="1" halign="center" valign="center">gap 3</text>
+   </object>
+   <object id="48" x="384" y="2688" width="128" height="128">
+    <text pixelsize="34" wrap="1" color="#c1121f" bold="1" halign="center" valign="center">START</text>
+   </object>
+   <object id="49" x="1152" y="2688" width="128" height="128">
+    <text pixelsize="34" wrap="1" color="#c1121f" bold="1" halign="center" valign="center">GOAL</text>
+   </object>
+   <object id="50" x="-896" y="1024" width="128" height="128">
+    <text pixelsize="34" wrap="1" color="#c1121f" bold="1" halign="center" valign="center">drop</text>
+   </object>
+   <object id="51" x="-640" y="1408" width="128" height="128">
+    <text pixelsize="34" wrap="1" color="#c1121f" bold="1" halign="center" valign="center">ceiling</text>
+   </object>
+   <object id="52" x="-1024" y="1881.6" width="128" height="40">
+    <text pixelsize="28" wrap="1" color="#c1121f" bold="1" halign="center" valign="center">0</text>
+   </object>
+   <object id="53" x="-768" y="1881.6" width="128" height="40">
+    <text pixelsize="28" wrap="1" color="#c1121f" bold="1" halign="center" valign="center">90</text>
+   </object>
+   <object id="54" x="-512" y="1881.6" width="128" height="40">
+    <text pixelsize="28" wrap="1" color="#c1121f" bold="1" halign="center" valign="center">180</text>
+   </object>
+   <object id="55" x="-256" y="1881.6" width="128" height="40">
+    <text pixelsize="28" wrap="1" color="#c1121f" bold="1" halign="center" valign="center">270</text>
+   </object>
+   <object id="56" x="-1024" y="2137.6" width="128" height="40">
+    <text pixelsize="28" wrap="1" color="#c1121f" bold="1" halign="center" valign="center">H</text>
+   </object>
+   <object id="57" x="-768" y="2137.6" width="128" height="40">
+    <text pixelsize="28" wrap="1" color="#c1121f" bold="1" halign="center" valign="center">V</text>
+   </object>
+   <object id="58" x="-512" y="2137.6" width="128" height="40">
+    <text pixelsize="28" wrap="1" color="#c1121f" bold="1" halign="center" valign="center">D</text>
+   </object>
+   <object id="59" x="-256" y="2137.6" width="128" height="40">
+    <text pixelsize="28" wrap="1" color="#c1121f" bold="1" halign="center" valign="center">HVD</text>
+   </object>
+  </objectgroup>
+ </group>
+</map>

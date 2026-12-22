@@ -83,7 +83,7 @@ class PixelAdventure3D extends BaseGame
 
   //level attributes
   TiledLevel? _levelData;
-  late String levelPath = 'tiles/3D_prototype.tmx';
+  late String levelPath = 'tiles/3D_prototype_test_level.tmx';
 
   //gameworld -> purely for logic no visuals
   //late final GameWorld gameWorld;
@@ -134,8 +134,8 @@ class PixelAdventure3D extends BaseGame
       filename: 'tiles/3D_prototype.tmx',
       fileReader: (String path) async => await Flame.assets.readFile(path),
     );
-    loadAmbientLighting("assets/3D/default_env_ibl.ktx");
-    setSkybox("assets/3D/default_env_skybox.ktx");
+    loadAmbientLighting("assets/3D/sky_light_ibl.ktx");
+    setSkybox("assets/3D/sky_day_skybox.ktx");
 
     //get Camera
     camera3D = GameCamera<LockedFollowMode>(await thermion!.getActiveCamera());
