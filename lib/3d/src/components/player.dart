@@ -15,12 +15,10 @@ import 'package:mpg_achievements_app/isometric/src/core/math/iso_anchor.dart';
 import 'package:mpg_achievements_app/util/utils.dart';
 import 'package:vector_math/vector_math_64.dart';
 
+enum _AnimState { idle, walking, turnLeft, turnRight, jump, jumpDown, pressButton }
 
-enum _AnimState { idle, walking, turnLeft, turnRight, jump }
-
-
-
-class Player extends AnimatedGameCharacter<PlayerData> with KeyboardHandler, CollisionCallbacks3D, Physicsbody {
+class Player extends AnimatedGameCharacter<PlayerData>
+    with KeyboardHandler, CollisionCallbacks3D, Physicsbody {
   late KeyboardCharacterController<Player> controller;
   final Vector3 moveInput = Vector3.zero();
 
@@ -46,14 +44,16 @@ class Player extends AnimatedGameCharacter<PlayerData> with KeyboardHandler, Col
 
   _AnimState? _currentAnimState;
 
-
   //update is called in the superclass entity first which then calls the tickClient method in the player, the player updates it's postition
   //then the entity class calls it's own tickClient()-method which updates the position of the player
   @override
   void tickClient(double dt) {
-    game.getTransformNotifier(entityId).updateTransform(
-        positionOfAnchor(Anchor3D.topCenter) + Vector3(0, size.y / 2, 0),
-        newRotZ: rotationZ);
+    game
+        .getTransformNotifier(entityId)
+        .updateTransform(
+          positionOfAnchor(Anchor3D.topCenter) + Vector3(0, size.y / 2, 0),
+          newRotZ: rotationZ,
+        );
 
     //no playAnimatoin calls in tickMethod
     if (abs(moveInput.z) > 0.05) {
@@ -61,19 +61,18 @@ class Player extends AnimatedGameCharacter<PlayerData> with KeyboardHandler, Col
     } else if (moveInput.x > 0.05) {
       _setAnimationState(_AnimState.turnLeft);
     } else if (moveInput.x < -0.05) {
-      _setAnimationState(_AnimState.turnRight);}
-    else if (moveInput.y > 0.05 && movementSpeed > 0.5){
-        _setAnimationState(_AnimState.jump);
+      _setAnimationState(_AnimState.turnRight);
+    } else if (moveInput.y > 0.05 && movementSpeed > 0.5) {
+      _setAnimationState(_AnimState.jump);
+    } else if (velocity.y > 0.1) {
+      _setAnimationState(_AnimState.jumpDown);
     } else {
       _setAnimationState(_AnimState.idle);
     }
 
-
-
     applyCameraRelativeMovement(dt);
     updatePhysics(dt);
     //updateDirection();
-
 
     //rotationZ = atan2(vz, vx) + pi / 2; // oder -pi/2
     moveInput.setZero();
@@ -105,18 +104,27 @@ class Player extends AnimatedGameCharacter<PlayerData> with KeyboardHandler, Col
 
     switch (state) {
       case _AnimState.walking:
-        playAnimation("walking", loop: true, reverse: moveInput.z.isNegative, crossfade: 0.15,);
+        playAnimation(
+          "walking",
+          loop: true,
+          reverse: moveInput.z.isNegative,
+          crossfade: 0.15,
+        );
       case _AnimState.turnLeft:
-        playAnimation("turnLeft", playAmount: 0.8, crossfade: 0.1,);
+        playAnimation("turnLeft", playAmount: 0.8, crossfade: 0.1);
       case _AnimState.turnRight:
-        playAnimation("turnRight", playAmount: 0.8, crossfade: 0.1,);
+        playAnimation("turnRight", playAmount: 0.8, crossfade: 0.1);
       case _AnimState.idle:
         playAnimation("idle", loop: true, crossfade: 0.2);
       case _AnimState.jump:
-        playAnimation("jump", playAmount: 0.8, crossfade: 0.1,);
+        playAnimation("jump", playAmount: 0.8, crossfade: 0.1);
+      case _AnimState.jumpDown:
+        playAnimation("jumping", playAmount: 0.8, crossfade: 0.1);
+      case _AnimState.pressButton:
+        playAnimation("buttonPushing", playAmount: 0.5, crossfade: 0.1);
+
     }
   }
-
 
   @override
   Future<void> onLoad() async {
@@ -135,45 +143,51 @@ class Player extends AnimatedGameCharacter<PlayerData> with KeyboardHandler, Col
 
   static const movementSpeed = 0.001;
 
-  ControlActionBundle<Player> buildControlBundle() =>
-      ControlActionBundle<Player>({
-        ControlAction(
-          "moveForward",
-          key: LogicalKeyboardKey.keyW,
-          run: (p) => p.moveInput.z += 0.1,
-        ),
-        ControlAction(
-          "moveBackward",
-          key: LogicalKeyboardKey.keyS,
-          run: (p) => p.moveInput.z -= 0.1,
-        ),
-        ControlAction(
-          "moveLeft",
-          key: LogicalKeyboardKey.keyA,
-          run: (p) => p.moveInput.x += 0.1
-        ),
-        ControlAction(
-          "moveRight",
-          key: LogicalKeyboardKey.keyD,
-          run: (p) => p.moveInput.x -= 0.1,
-        ),
-        ControlAction(
-          "jump",
-          key: LogicalKeyboardKey.space,
-          // only jump from the ground, otherwise holding space would make the player fly
-          run: (p) {if (p.isCollidingGround) p.velocity.y = 0.5;},
-        ),
-      });
-
+  ControlActionBundle<Player>
+  buildControlBundle() => ControlActionBundle<Player>({
+    ControlAction(
+      "moveForward",
+      key: LogicalKeyboardKey.keyW,
+      run: (p) => p.moveInput.z += 0.1,
+    ),
+    ControlAction(
+      "moveBackward",
+      key: LogicalKeyboardKey.keyS,
+      run: (p) => p.moveInput.z -= 0.1,
+    ),
+    ControlAction(
+      "moveLeft",
+      key: LogicalKeyboardKey.keyA,
+      run: (p) => p.moveInput.x += 0.1,
+    ),
+    ControlAction(
+      "moveRight",
+      key: LogicalKeyboardKey.keyD,
+      run: (p) => p.moveInput.x -= 0.1,
+    ),
+    ControlAction(
+      "jump",
+      key: LogicalKeyboardKey.space,
+      // only jump from the ground, otherwise holding space would make the player fly
+      run: (p) {
+        if (p.isCollidingGround) p.velocity.y = 0.5;
+      },
+    ),
+    ControlAction("pressButton",
+      key: LogicalKeyboardKey.keyP,
+      run: (p) => p._setAnimationState(_AnimState.pressButton),
+    ),
+  });
 
   @override
-  void onCollisionStart(Set<Vector3> intersectionPoints, PositionComponent3d other) {
+  void onCollisionStart(
+    Set<Vector3> intersectionPoints,
+    PositionComponent3d other,
+  ) {
     super.onCollisionStart(intersectionPoints, other);
 
     print("BONK! Player hit: ${other.runtimeType}");
-
   }
-
 
   static const double cameraMoveSpeed = 0.03;
   void applyCameraRelativeMovement(double dt) {
@@ -183,16 +197,11 @@ class Player extends AnimatedGameCharacter<PlayerData> with KeyboardHandler, Col
 
     rotationZ += moveInput.x * cameraMoveSpeed;
 
-    velocity.x +=
-        (-moveInput.z * sin(-rotationZ)) *
-            movementSpeed;
+    velocity.x += (-moveInput.z * sin(-rotationZ)) * movementSpeed;
 
-    velocity.z +=
-        (moveInput.z * cos(-rotationZ)) *
-            movementSpeed;
-    
+    velocity.z += (moveInput.z * cos(-rotationZ)) * movementSpeed;
+
     //moveInput.scale(pow(1.1, dt).toDouble()); // epilepsy warning
-
   }
 
   double getYawFromRotation(Matrix3 r) {
@@ -202,16 +211,11 @@ class Player extends AnimatedGameCharacter<PlayerData> with KeyboardHandler, Col
     return atan2(forwardX, forwardZ);
   }
 
-
-
-
-
-
   void addCameraRelativeVelocity(
-      Vector3 localDir,
-      double speed,
-      double cameraYaw,
-      ) {
+    Vector3 localDir,
+    double speed,
+    double cameraYaw,
+  ) {
     if (localDir.length2 == 0) return;
 
     localDir.normalize();
@@ -222,11 +226,11 @@ class Player extends AnimatedGameCharacter<PlayerData> with KeyboardHandler, Col
     velocity.x += (localDir.x * cosYaw - localDir.z * sinYaw) * speed;
     velocity.z += (localDir.x * sinYaw + localDir.z * cosYaw) * speed;
   }
-  
+
   @override
   bool onKeyEvent(KeyEvent event, Set<LogicalKeyboardKey> keysPressed) {
-    if(event is! KeyDownEvent) return super.onKeyEvent(event, keysPressed);
-    if(event.logicalKey.keyLabel == "G") playAnimation("turn180");
+    if (event is! KeyDownEvent) return super.onKeyEvent(event, keysPressed);
+    if (event.logicalKey.keyLabel == "G") playAnimation("turn180");
     return super.onKeyEvent(event, keysPressed);
   }
 }
