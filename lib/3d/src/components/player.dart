@@ -55,21 +55,7 @@ class Player extends AnimatedGameCharacter<PlayerData>
           newRotZ: rotationZ,
         );
 
-    //no playAnimatoin calls in tickMethod
-    if (abs(moveInput.z) > 0.05) {
-      _setAnimationState(_AnimState.walking);
-    } else if (moveInput.x > 0.05) {
-      _setAnimationState(_AnimState.turnLeft);
-    } else if (moveInput.x < -0.05) {
-      _setAnimationState(_AnimState.turnRight);
-    } else if (moveInput.y > 0.05 && movementSpeed > 0.5) {
-      _setAnimationState(_AnimState.jump);
-    } else if (velocity.y > 0.1) {
-      _setAnimationState(_AnimState.jumpDown);
-    } else {
-      _setAnimationState(_AnimState.idle);
-    }
-
+    _updateAnimState();
     applyCameraRelativeMovement(dt);
     updatePhysics(dt);
     //updateDirection();
@@ -121,10 +107,29 @@ class Player extends AnimatedGameCharacter<PlayerData>
       case _AnimState.jumpDown:
         playAnimation("jumping", playAmount: 0.8, crossfade: 0.1);
       case _AnimState.pressButton:
-        playAnimation("buttonPushing", playAmount: 0.5, crossfade: 0.1);
+        playAnimation("buttonPushing", playAmount: 0.8, crossfade: 0.2, replaceActive: true);
 
     }
   }
+
+  void _updateAnimState(){
+
+    if(!isCollidingGround){
+      _setAnimationState(velocity.y > 0 ? _AnimState.jump : _AnimState.jumpDown);
+      return;
+    }
+    if (abs(moveInput.z) > 0.05) {
+      _setAnimationState(_AnimState.walking);
+    } else if (moveInput.x > 0.05) {
+      _setAnimationState(_AnimState.turnLeft);
+    } else if (moveInput.x < -0.05) {
+      _setAnimationState(_AnimState.turnRight);
+    } else {
+      _setAnimationState(_AnimState.idle);
+    }
+
+  }
+
 
   @override
   Future<void> onLoad() async {
