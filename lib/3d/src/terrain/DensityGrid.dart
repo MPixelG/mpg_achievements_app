@@ -1,17 +1,22 @@
 import 'dart:typed_data';
-
 import 'package:vector_math/vector_math_64.dart';
 
 class DensityGrid{
-  final int cells; //cells per side, 17 = 16 samples
+  final int cells = 16; //cells per side, 16 = 17 samples
   final int size; //samples per side
   final Float32List values; //all size*size*size in one list
+  final voxelSize = 1.0;
 
-  DensityGrid(this.cells):
+
+  //creates a DensityGrid of size cells+1*cells+1*cells+1
+  DensityGrid(cells):
         size = cells +1,
         values = Float32List((cells+1)*(cells+1)*(cells+1));
 
+
+  //calculates the index of a corner and its respective location in the grid
   int  indexOf(int x, int y, int z) => x + y * size + z * size * size;
+  //returns the value as a double at the respective location in the grid
   double valueAt(int x, int y, int z) => values[indexOf(x,y,z)];
 
 
