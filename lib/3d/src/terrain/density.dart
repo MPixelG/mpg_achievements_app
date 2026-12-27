@@ -96,3 +96,4 @@ List<Vector3?> edgeVerticesOf(List<double> d, int edgeMask) => [
   for (int e = 0; e < 12; e++)
     isEdgeCrossed(edgeMask, e) ? vertexOnEdge(e, d) : null,
 ];
+

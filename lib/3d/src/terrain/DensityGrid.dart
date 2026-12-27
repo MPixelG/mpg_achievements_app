@@ -8,6 +8,7 @@ class DensityGrid{
   final voxelSize = 1.0;
 
 
+
   //creates a DensityGrid of size cells+1*cells+1*cells+1
   DensityGrid(cells):
         size = cells +1,
