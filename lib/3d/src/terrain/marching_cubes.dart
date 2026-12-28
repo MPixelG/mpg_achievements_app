@@ -31,14 +31,23 @@ MeshData marchGrid(DensityGrid grid, Vector3 chunkOrigin, double voxelSize) {
 //
 List<List<Vector3>> trianglesOf(int cubeIndex, List<Vector3?> edgeVertices) {
   final List<List<Vector3>> triangles = [];
+  final List<int> row = triTable[cubeIndex];
+
+
   // TODO(human): read triTable[cubeIndex] three numbers at a time until -1,
   // and add one triangle (a list of 3 Vector3) for every group of three.
 
-  for(int i = 0; i <= 3; i++){
+  for(int i = 0; i < 5;i++){
+    if(row[i*3] == -1) break;
+    final List<Vector3> threeTrianglePoints = [];
+  for(int a = 0; a < 3; a++){
 
-    if(triTable[cubeIndex] == -1) continue;
+    final edgeNumber = row[i*3+a];
+    final Vector3 edgeVertex = edgeVertices[edgeNumber]!;
+    threeTrianglePoints.add(edgeVertex);
 
-
+  }
+    triangles.add(threeTrianglePoints);
 
   }
   return triangles;
