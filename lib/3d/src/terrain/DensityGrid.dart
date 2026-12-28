@@ -2,15 +2,16 @@ import 'dart:typed_data';
 import 'package:vector_math/vector_math_64.dart';
 
 class DensityGrid{
-  final int cells = 16; //cells per side, 16 = 17 samples
+  final int cells; //cells per side, 16 = 17 samples
   final int size; //samples per side
   final Float32List values; //all size*size*size in one list
   final voxelSize = 1.0;
 
 
 
+
   //creates a DensityGrid of size cells+1*cells+1*cells+1
-  DensityGrid(cells):
+  DensityGrid(this.cells):
         size = cells +1,
         values = Float32List((cells+1)*(cells+1)*(cells+1));
 
