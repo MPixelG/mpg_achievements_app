@@ -34,9 +34,8 @@ List<List<Vector3>> trianglesOf(int cubeIndex, List<Vector3?> edgeVertices) {
   final List<int> row = triTable[cubeIndex];
 
 
-  // TODO(human): read triTable[cubeIndex] three numbers at a time until -1,
-  // and add one triangle (a list of 3 Vector3) for every group of three.
-
+    // and add one triangle (a list of 3 Vector3) for every group of three.
+    //calvulate the corner values of a cube, from those values, calculate a cube index, the cubeindex then determines specific triangle values, these are stired and returned as a list of Vector3 lists.
   for(int i = 0; i < 5;i++){
     if(row[i*3] == -1) break;
     final List<Vector3> threeTrianglePoints = [];

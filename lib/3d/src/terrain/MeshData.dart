@@ -1,4 +1,3 @@
-import 'package:mpg_achievements_app/3d/src/terrain/normals.dart';
 import 'package:thermion_dart/thermion_dart.dart';
 import 'package:vector_math/vector_math_64.dart';
 
