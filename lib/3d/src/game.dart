@@ -16,6 +16,8 @@ import 'package:mpg_achievements_app/3d/src/level/tiled_level_loader.dart';
 import 'package:mpg_achievements_app/3d/src/state_management/high_frequency_notifiers/camera_position_provider.dart';
 import 'package:mpg_achievements_app/3d/src/state_management/high_frequency_notifiers/entity_position_notifier.dart';
 import 'package:mpg_achievements_app/3d/src/state_management/providers/game_state_provider.dart';
+import 'package:mpg_achievements_app/3d/src/terrain/TerrainChunk.dart';
+import 'package:mpg_achievements_app/3d/src/terrain/density.dart';
 import 'package:mpg_achievements_app/core/base_game.dart';
 import 'package:mpg_achievements_app/core/dialogue_utils/conversation_management.dart';
 import 'package:mpg_achievements_app/core/dialogue_utils/dialogue_character.dart';
@@ -148,6 +150,7 @@ class PixelAdventure3D extends BaseGame
     final followMode = LockedFollowMode(camera3D!);
     camera3D!.setFollowMode(followMode);
     camera3D!.setFollowEntity(player);
+    add(TerrainChunk(cells: 16, origin: Vector3(5,5,5), voxelSize: 1.0, density: sphereDensity));
 
     super.onLoad();
   }

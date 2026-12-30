@@ -23,7 +23,7 @@ class DensityGrid{
 
 
 
-  DensityGrid sampleGrid(int cells, Vector3 origin, double voxelSize,
+ static DensityGrid sampleGrid(int cells, Vector3 origin, double voxelSize,
       double Function(Vector3 p) density) {
     final DensityGrid grid = DensityGrid(cells);
     for (int z = 0; z < grid.size; z++) {

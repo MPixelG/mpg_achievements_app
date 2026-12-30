@@ -1,4 +1,3 @@
-// the loop from "Putting the steps together":
 import 'package:mpg_achievements_app/3d/src/terrain/DensityGrid.dart';
 import 'package:mpg_achievements_app/3d/src/terrain/MeshData.dart';
 import 'package:vector_math/vector_math_64.dart';

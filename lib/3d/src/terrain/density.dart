@@ -10,7 +10,7 @@ typedef DensityFunction = double Function(Vector3 v);
 //calculates the distance to the center of the sphere 0=surface, -1 or negative is outside, +1 or positive is inside
 double sphereDensity(Vector3 v){
   final Vector3 center = Vector3(15,15,15); //center of the sphere
-  const double radius = 100;
+  const double radius = 5;
   return radius - v.distanceTo(center);
 }
 
