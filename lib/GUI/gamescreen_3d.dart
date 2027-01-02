@@ -74,6 +74,7 @@ class _GameScreen3dState extends ConsumerState<GameScreen3d>
     final viewer = _thermionViewer;
     if (viewer == null) return;
 
+
     //show loader immediately
     setState(() {
       _isLoading = true;
@@ -81,7 +82,7 @@ class _GameScreen3dState extends ConsumerState<GameScreen3d>
 
     try {
       const double dist = 2.0;
-      const double zoom = 0.1;
+      const double zoom = 10;
       double aspect = 1.0;
       final Vector3 position = Vector3(15, 15, 15); //Isometric corner
       final Vector3 target = Vector3(0, 0, 0); //Center of level
@@ -99,13 +100,13 @@ class _GameScreen3dState extends ConsumerState<GameScreen3d>
       final camera = await viewer.getActiveCamera();
       await camera.lookAt(position, focus: target, up: standardYUp);
       await camera.setProjection(
-        Projection.Perspective,
+        Projection.Orthographic,
         -zoom * aspect, //left
         zoom * aspect, //right
         -zoom, //bottom
         zoom, //top
         0.1,
-        1000.0, // Near/Far clipping planes
+        2000.0, // Near/Far clipping planes
       );
       await viewer.setPostProcessing(true);
       await viewer.setRendering(true);

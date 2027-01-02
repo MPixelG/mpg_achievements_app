@@ -150,7 +150,7 @@ class PixelAdventure3D extends BaseGame
     final followMode = LockedFollowMode(camera3D!);
     camera3D!.setFollowMode(followMode);
     camera3D!.setFollowEntity(player);
-    add(TerrainChunk(cells: 16, origin: Vector3(5,5,5), voxelSize: 1.0, density: sphereDensity));
+    add(TerrainChunk(cells: 32, origin: Vector3(5,5,5), voxelSize: 0.5, density: sphereDensity));
 
     super.onLoad();
   }
